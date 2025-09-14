@@ -42,7 +42,23 @@ public class UserTests {
 		response.then().log().all();
 		Assert.assertEquals(response.getStatusCode(),200);
 	}
+	 
+	@Test(priority=3)
+	public void testPUpdateUserByname() 
+	{
+		Response response=UserEndPoints.updateUser(this.userPayload.getUsername());
+		response.then().log().all();
+		Assert.assertEquals(response.getStatusCode(),200);
+	}
 	
+	
+	@Test(priority=4)
+	public void testPDeleteUserByname() 
+	{
+		Response response=UserEndPoints.deleteUser(this.userPayload.getUsername());
+		response.then().log().all();
+		Assert.assertEquals(response.getStatusCode(),200);
+}	
 }
 
  
