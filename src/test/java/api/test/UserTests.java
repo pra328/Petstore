@@ -23,10 +23,10 @@ public class UserTests {
 		userPayload.setId(faker.idNumber().hashCode());
 		userPayload.setUsername(faker.name().username());
 		userPayload.setFirstname(faker.name().firstName());
-		userPayload.setFirstname(faker.name().lastName());
-		userPayload.setFirstname(faker.internet().safeEmailAddress());
-		userPayload.setFirstname(faker.internet().password(5,10));
-		userPayload.setFirstname(faker.phoneNumber().cellPhone());
+		userPayload.setLastname(faker.name().lastName());
+		userPayload.setEmail(faker.internet().safeEmailAddress());
+		userPayload.setPassword(faker.internet().password(5,10));
+		userPayload.setPhone(faker.phoneNumber().cellPhone());
 	}
 	@Test(priority=1)
 	
@@ -38,22 +38,31 @@ public class UserTests {
 }
 	@Test(priority=2)
 	public void testGetUserByName() {
+		userPayload.getFirstname();
 		Response response =UserEndPoints.readUser(this.userPayload.getUsername());
 		response.then().log().all();
 		Assert.assertEquals(response.getStatusCode(),200);
 	}
 	 
 	@Test(priority=3)
-	public void testPUpdateUserByname() 
-	{
-		Response response=UserEndPoints.updateUser(this.userPayload.getUsername());
+	public void testUpdateUserByname() {
+		userPayload.setFirstname(faker.name().firstName());
+		userPayload.setFirstname(faker.name().lastName());
+		userPayload.setFirstname(faker.internet().safeEmailAddress());
+		Response response=UserEndPoints.updateUser(this.userPayload.getUsername(),userPayload);
+		
 		response.then().log().all();
 		Assert.assertEquals(response.getStatusCode(),200);
+		
+		//Check the data after update	
+		Response responseAfterupdate =UserEndPoints.readUser(this.userPayload.getUsername());
+		response.then().log().all();
+		Assert.assertEquals(responseAfterupdate.getStatusCode(),200);
 	}
 	
 	
 	@Test(priority=4)
-	public void testPDeleteUserByname() 
+	public void testDeleteUserByname() 
 	{
 		Response response=UserEndPoints.deleteUser(this.userPayload.getUsername());
 		response.then().log().all();
